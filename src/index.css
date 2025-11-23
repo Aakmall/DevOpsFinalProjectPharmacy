@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Health-themed soft color palette */
+    --background: 150 30% 98%;
+    --foreground: 160 15% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 15% 20%;
+
+    /* Soft teal primary - health & wellness */
+    --primary: 170 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 170 55% 65%;
+    --primary-dark: 170 65% 35%;
+
+    /* Light blue secondary */
+    --secondary: 200 40% 95%;
+    --secondary-foreground: 160 15% 20%;
+
+    --muted: 150 20% 96%;
+    --muted-foreground: 160 10% 50%;
+
+    /* Soft green accent */
+    --accent: 145 50% 92%;
+    --accent-foreground: 160 50% 30%;
+
+    /* Warm alerts */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 35 90% 60%;
+    --warning-foreground: 35 100% 15%;
+
+    --success: 145 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 150 20% 88%;
+    --input: 150 20% 92%;
+    --ring: 170 60% 45%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar colors */
+    --sidebar-background: 160 40% 15%;
+    --sidebar-foreground: 150 30% 95%;
+    --sidebar-primary: 170 60% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 35% 20%;
+    --sidebar-accent-foreground: 150 30% 95%;
+    --sidebar-border: 160 30% 25%;
+    --sidebar-ring: 170 60% 45%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(170 60% 45%), hsl(170 65% 60%));
+    --gradient-soft: linear-gradient(180deg, hsl(150 30% 98%), hsl(170 40% 96%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(150 30% 99%));
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(170 60% 45% / 0.1);
+    --shadow-card: 0 4px 16px -4px hsl(170 60% 45% / 0.15);
+    --shadow-hover: 0 8px 24px -6px hsl(170 60% 45% / 0.2);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 160 20% 8%;
+    --foreground: 150 15% 95%;
+
+    --card: 160 15% 12%;
+    --card-foreground: 150 15% 95%;
+
+    --popover: 160 15% 12%;
+    --popover-foreground: 150 15% 95%;
+
+    --primary: 170 55% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 160 20% 18%;
+    --secondary-foreground: 150 15% 95%;
+
+    --muted: 160 15% 15%;
+    --muted-foreground: 150 10% 65%;
+
+    --accent: 145 40% 20%;
+    --accent-foreground: 145 50% 85%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 160 15% 20%;
+    --input: 160 15% 20%;
+    --ring: 170 55% 50%;
+
+    --sidebar-background: 160 25% 10%;
+    --sidebar-foreground: 150 15% 90%;
+    --sidebar-primary: 170 55% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 160 20% 15%;
+    --sidebar-accent-foreground: 150 15% 90%;
+    --sidebar-border: 160 20% 18%;
+    --sidebar-ring: 170 55% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-soft {
+    background: var(--gradient-soft);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
